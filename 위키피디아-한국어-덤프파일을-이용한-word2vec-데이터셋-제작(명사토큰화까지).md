@@ -43,8 +43,9 @@
     copy AD디렉토리의 경로\wiki* wikiAD.txt
     copy AE디렉토리의 경로\wiki* wikiAE.txt
     copy AF디렉토리의 경로\wiki* wikiAF.txt
+    copy AF디렉토리의 경로\wiki* wikiAG.txt
 
-이렇게 되면 현재 경로에는 각 디렉토리의 파일들을 하나로 합친 wikiAA.txt 부터 wikiAF.txt라는 6개의 파일이 생깁니다.  
+이렇게 되면 현재 경로에는 각 디렉토리의 파일들을 하나로 합친 wikiAA.txt 부터 wikiAG.txt라는 7개의 파일이 생깁니다.  
 그럼 이제 이 파일들에 대해서도 하나의 파일로 합치는 작업을 진행해보도록 하겠습니다. 
 
     copy 현재 디렉토리의 경로\wikiA* wiki_data.txt
