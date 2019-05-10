@@ -1,3 +1,22 @@
+### 본 제작방법은 Window를 기준으로 작성되었습니다.  
+<br>
+
+## KoNLPy 설치
+KoNLPy를 먼저 설치한 후 데이터셋 제작을 시작하겠습니다.  
+
+\<Window\>  
+1 Java 1.7+이 설치되어 있나요?  
+2 [JAVA_HOME](https://docs.oracle.com/cd/E19182-01/820-7851/inst_cli_jdk_javahome_t/index.html) 설정하기  
+3 JPype1 (>=0.5.7)을 다운로드 받고 설치. 다운 받은 .whl 파일을 설치하기 위해서는 pip 을 업그레이드 해야할 수 있습니다.  
+
+    pip install --upgrade pip
+    pip install JPype1-0.5.7-cp27-none-win_amd64.whl
+
+4 명령 프롬프트로 KoNLPy 설치하기 
+ 
+    pip install konlpy  
+<br><br>
+
 ## 1) 위키피디아 한국어 덤프 파일 다운로드
 
 <https://dumps.wikimedia.org/kowiki/latest/>
@@ -23,7 +42,7 @@
     python WikiExtractor.py kowiki-latest-pages-articles.xml.bz2
 
 텍스트 파일로 변환된 위키피디아 한국어 덤프는 총 7개의 디렉토리(2019년 5월 10일 기준)로 구성되어져 있습니다. AA ~ AG의 디렉토리로 각 디렉토리 내에는 wiki_00 ~ wiki_90이라는 파일들이 들어있습니다. 
-이 AA ~ AF 안의 wiki00 ~ wiki90 파일들을 word2vec의 편의를 위해 하나의 텍스트 파일로 통합할 것입니다.
+이 AA ~ AG 안의 wiki00 ~ wiki90 파일들을 Word2Vec의 편의를 위해 하나의 텍스트 파일로 통합할 것입니다.
 작업은 각 디렉토리의 파일에 대해서 우선적으로 하나의 파일로 만든 다음에, 그렇게 생긴 6개의 파일을 하나의 파일로 만드는 순서로 진행할 것입니다.   
 <br><br>
 
@@ -43,7 +62,7 @@
     copy AD디렉토리의 경로\wiki* wikiAD.txt
     copy AE디렉토리의 경로\wiki* wikiAE.txt
     copy AF디렉토리의 경로\wiki* wikiAF.txt
-    copy AF디렉토리의 경로\wiki* wikiAG.txt
+    copy AG디렉토리의 경로\wiki* wikiAG.txt
 
 이렇게 되면 현재 경로에는 각 디렉토리의 파일들을 하나로 합친 wikiAA.txt 부터 wikiAG.txt라는 7개의 파일이 생깁니다.  
 그럼 이제 이 파일들에 대해서도 하나의 파일로 합치는 작업을 진행해보도록 하겠습니다. 
@@ -53,7 +72,7 @@
 이제 모든 텍스트 파일을 하나로 만든 훈련 데이터가 완성되었습니다.  
 <br><br>
 
-5) Word2Vec 작업을 위한 데이터 전처리
+## 5) Word2Vec 작업을 위한 데이터 전처리
 
 우선 파일을 불러오고, 줄단위로 파일을 읽을텐데,  
 파일이 정상적으로 읽히고 있는지 확인하기 위해 5개의 줄만 출력해보겠습니다.
@@ -110,9 +129,10 @@
 
     len(result)
 
-약 ___만여개 줄(line)이 명사 토큰화가 되어 저장되어 있는 상태입니다.
+약 ___만여개 줄(line)이 명사 토큰화가 되어 저장되어 있는 상태입니다.  
+<br><br>  
 
-6) 저장
+## 6) 저장
 
 명사 토큰화가 저장되어있는 result를 리스트 형태로 저장하기 위해 *pickle*를 사용합니다.  
 pickle 모듈을 이용하면 원하는 데이터를 자료형의 변경없이 파일로 저장하여 그대로 로드할 수 있습니다.
@@ -126,5 +146,6 @@ pickle 모듈을 이용하면 원하는 데이터를 자료형의 변경없이 �
 이후 *wiki_tokened.bin* 파일과 크롤링한 데이터를 합쳐 word2vec를 이용하여 Model 1을 제작합니다.  
 <br><br><br><br>
 참고자료:  
+<https://konlpy-ko.readthedocs.io/ko/v0.4.3/install/>  
 <https://wikidocs.net/22660>  
 <https://wayhome25.github.io/cs/2017/04/04/cs-04/>
