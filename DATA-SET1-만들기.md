@@ -19,6 +19,6 @@ kowiki_data_tokenizing.py는 주어진 txt파일(wiki_data.txt) 내에 명사만
 
 kowiki_data_tokenizing.py 코드를 실행한다.
 
-이때 wiki_data.txt는 kowiki_data_tokenizing.py가 있는 폴더에 존재하거나 data_dir의 값을 wiki_data.txt가 있는 디렉토리의 경로로 수정해주어야 한다.
+** 이때 wiki_data.txt는 kowiki_data_tokenizing.py가 있는 폴더에 존재하거나 data_dir의 값을 wiki_data.txt가 있는 디렉토리의 경로로 수정해주어야 한다. **
 
 wiki_data.txt에서 명사만이 추출된 wiki_tokened.bin 현재 디렉토리내에 저장된다.
