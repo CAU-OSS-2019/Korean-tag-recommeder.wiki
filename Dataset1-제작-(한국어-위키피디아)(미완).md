@@ -28,7 +28,7 @@ pip install konlpy
 <br><br>
 ***
 
-**덤프파일이 아닌 txt 파일을 이용한다면 [5)](https://github.com/CAU-OSS-2019/team-project-team18/wiki/Dataset1-%EC%A0%9C%EC%9E%91-%28%ED%95%9C%EA%B5%AD%EC%96%B4-%EC%9C%84%ED%82%A4%ED%94%BC%EB%94%94%EC%95%84%29%28%EB%AF%B8%EC%99%84%29/_edit#5-word2vec-%EC%9E%91%EC%97%85%EC%9D%84-%EC%9C%84%ED%95%9C-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EC%A0%84%EC%B2%98%EB%A6%AC) 로 이동하십시오.**  
+**덤프파일이 아닌 txt 파일을 이용한다면 [5)](링크주소) 로 이동하십시오.**  
 
 <br>
 
