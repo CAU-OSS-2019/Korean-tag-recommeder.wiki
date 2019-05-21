@@ -63,7 +63,7 @@ EX)
 
     ...
 
-## test.py
+## Data_Preprocess1.py
 
 태그_rawfeed.json 파일을 안에서 #태그 들어있는 게시물만 뽑습니다.
 D4.txt가 태그_rawfeed.json 파일을 텍스트로 바꾼 파일 이고 data4.txt가 target 파일입니다.
@@ -79,7 +79,7 @@ with open('D4.txt') as f:
         line_num+=1
 ```
 
-## test2.py
+## Data_Preprocess2.py
 
 게시글의 본문 명사만 받아오기 위해서 본문과 태그를 분리합니다.
 
@@ -99,7 +99,7 @@ with open('data4.txt') as f:
         line_num+=1
 ```
 
-## test3.py
+## Data_Preprocess3.py
 
 test2.py의 결과물인 DATT.txt를 바탕으로 위에서 설명한 데이터셋1-1 과 데이터셋 1-2를 만듭니다.
 
