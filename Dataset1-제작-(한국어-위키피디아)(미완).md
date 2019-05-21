@@ -1,11 +1,13 @@
-본 문서는 위키피디아 한국어 덤프파일을 이용, word2vec 데이터셋을 제작하는 방법에 대해 서술하고 있습니다.  
-**Windows**를 기준으로 작성되었습니다.  
+본 문서는 위키피디아 한국어 덤프파일을 이용, Word2Vec 데이터셋을 제작하는 방법에 대해 서술하고 있습니다.  
+Windows를 기준으로 작성되었습니다.  
+
 <br>
+
 * 참고자료:  
 <https://konlpy-ko.readthedocs.io/ko/v0.4.3/install/>  
 <https://wikidocs.net/22660>  
 <https://wayhome25.github.io/cs/2017/04/04/cs-04/>
-
+***
 <br><br>
 ## KoNLPy 설치
 한국어 형태소 처리를 위해 KoNLPy를 먼저 설치합니다.
@@ -22,7 +24,13 @@ pip install JPype1-0.5.7-cp27-none-win_amd64.whl
 ``` 
 pip install konlpy  
 ```
+
 <br><br>
+***
+
+**덤프파일이 아닌 txt 파일을 이용한다면 [5)](https://github.com/CAU-OSS-2019/team-project-team18/wiki/Dataset1-%EC%A0%9C%EC%9E%91-%28%ED%95%9C%EA%B5%AD%EC%96%B4-%EC%9C%84%ED%82%A4%ED%94%BC%EB%94%94%EC%95%84%29%28%EB%AF%B8%EC%99%84%29/_edit#5-word2vec-%EC%9E%91%EC%97%85%EC%9D%84-%EC%9C%84%ED%95%9C-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EC%A0%84%EC%B2%98%EB%A6%AC) 로 이동하십시오.**  
+
+<br>
 
 ## 1) 위키피디아 한국어 덤프 파일 다운로드
 
@@ -68,24 +76,13 @@ AA 디렉토리 안의 모든 파일인 wiki00 ~ wiki90에 대해서 wikiAA.txt�
 
 <br><br>
 
-## 5) Word2Vec 작업을 위한 데이터 전처리 ***(미완)***
+## 5) Word2Vec 작업을 위한 데이터 전처리
 
-우선 파일을 불러오고, 줄단위로 파일을 읽을텐데  
-파일이 정상적으로 읽히고 있는지 확인하기 위해 5개의 줄만 출력해보겠습니다.
+* `kowiki_data_tokenizing.py`: 주어진 txt파일(wiki_data.txt) 내에 명사만을 추출, 저장
+* `test_kowiki_data_tokenizing.py`: 10000줄만 읽어와 처리하는 test code
+** 이때 wikiAA.txt는 kowiki_data_tokenizing.py가 있는 폴더에 존재하거나 data_dir의 값을 wiki_data.txt가 있는 디렉토리의 경로로 수정해주어야 합니다. **
 
-    f = open('wikiAA.txt 파일의 경로', 'r', encoding="utf-8")
-    
-    i=0
-    while True:
-        line = f.readline()
-        if line != '\n':
-            i=i+1
-            print("%d번째 줄 :"%i + line)
-        if i==5:
-            break 
-    f.close()
-
-결과:
+우선 파일이 정상적으로 읽히고 있는지 확인하기 위해 5개의 줄이 출력됩니다.  
 
     1번째 줄 :<doc id="5" url="https://ko.wikipedia.org/wiki?curid=5" title="지미 카터">
     2번째 줄 :지미 카터
@@ -94,29 +91,14 @@ AA 디렉토리 안의 모든 파일인 wiki00 ~ wiki90에 대해서 wikiAA.txt�
     5번째 줄 :1962년 조지아 주 상원 의원 선거에서 낙선하나 그 선거가 부정선거 였음을 입증하게 되어 당선되고, 1966년 조지아 주 지사 선거에 낙선하지만 1970년 조지아 주 지사를 역임했다. 대통령이 되기 전 조지아주 상원의원을 두번 연임했으며, 1971년부터 1975년까지 조지아 지사로 근무했다. 조지아 주지사로 지내면서, 미국에 사는 흑인 등용법을 내세웠다.
 
 위와 같이 출력되었다면 정상적으로 출력된 것입니다.  
-이제 본격적으로 Word2Vec을 위한 학습 데이터를 만들어보겠습니다.
 
-`kowiki_data_tokenizing.py`
+이후 형태소 분석을 통해 Word2Vec을 위한 학습 데이터를 만듭니다. 형태소 분석기로는 KoNLPy의 Okt를 사용하였습니다.  
+nn분의 시간이 소요됩니다.  (`test_kowiki_data_tokenizing.py`는 1분 미만)  
 
+형태소 분석이 끝나면 명사 토큰화가 되어있는 `result`의 길이와 소요시간이 출력됩니다.  
+약 ___만여개 줄(line)이 명사 토큰화가 되어 저장되어 있습니다.  
+'''
+'''
 
-10000줄을 대상으로 테스트
-`test_kowiki_data_tokenizing.py`
-
-여기서는 형태소 분석기로 KoNLPy의 Okt를 사용하였습니다. 
-n분 소요됨
-
-<br>
-학습 데이터를 모두 만들었다면, 학습 데이터의 길이를 확인해보겠습니다.
-
-    len(result)
-
-약 ___만여개 줄(line)이 명사 토큰화가 되어 저장되어 있는 상태입니다.  
-<br><br>  
-
-## 6) 저장  
-
-명사 토큰화가 저장되어있는 result를 리스트 형태로 저장하기 위해 **pickle**을 사용합니다.  
-pickle 모듈을 이용하면 원하는 데이터를 자료형의 변경없이 파일로 저장하여 그대로 로드할 수 있습니다.  
-<br>
-
-이후 *wiki_tokened.bin* 파일과 크롤링한 데이터를 합쳐 word2vec를 이용하여 Model 1을 제작합니다.  
+`wikiAA.txt`에서 명사만이 추출된 `wiki_tokened.bin`이 저장됩니다.
+이후 `wiki_tokened.bin` 파일과 인스타그램 데이터를 합쳐 Model 1을 제작합니다.  
