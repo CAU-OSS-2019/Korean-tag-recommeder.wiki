@@ -114,3 +114,5 @@ AA 디렉토리 안의 모든 파일인 wiki00 ~ wiki90에 대해서 wikiAA.txt�
 
 이후 `wiki_tokened.bin` 파일과 인스타그램 데이터를 합쳐 Model 1을 제작합니다.  
 <br>
+
+created by @EJLEE5826 @nh7881 @choijihyuk
