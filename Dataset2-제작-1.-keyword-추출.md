@@ -1,12 +1,13 @@
 ### 본 문서는 데이터셋2 제작시 키워드 추출법에 대한 설명입니다.  
 <br>
+
 * 파일명: `keyword_recomend_by_data1-2.py`  
 * 기능: 크롤링한 데이터에서 빈도수와 if_else문을 통하여 키워드를 선정하고 출력하는 .py파일이다.<br>
 
 ***
-### 실질적 계산 메소드인 search_key에 대한 코드 설명:  
+### 실질적 계산 메소드인 `search_key`에 대한 코드 설명:  
 <br>
-<br>
+
 1) while문
 
 <pre><code>
@@ -19,7 +20,7 @@ while i < len(word) :
         count = count + 1
     i= i+1
 </code></pre>
-`count_list`(data1-1)속 원소 중 어떤 원소(`word[i]`)가 가장 많이 등장했을 경우 `keep`에 해당 원소를 저장합니다.<br> 그리고 `count_list`에서 해당 원소를 제거합니다.<br> while문을 반복하여 각각의 게시글 내에서 가장 많이 등장한 원소들을 `keep`에 저장합니다. <br> `keep`에 저장된 원소들은 출력할 값의 후보들입니다.<br><br>
+`count_list`(insta_noun)속 원소 중 어떤 원소(`word[i]`)가 가장 많이 등장했을 경우 `keep`에 해당 원소를 저장합니다.<br> 그리고 `count_list`에서 해당 원소를 제거합니다.<br> while문을 반복하여 각각의 게시글 내에서 가장 많이 등장한 원소들을 `keep`에 저장합니다. <br> `keep`에 저장된 원소들은 출력할 값의 후보들입니다.<br><br>
 
 
 2)if_else문
