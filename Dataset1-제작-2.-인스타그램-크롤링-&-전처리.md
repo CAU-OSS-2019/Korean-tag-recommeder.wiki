@@ -42,14 +42,14 @@ EX)
 
 게시글2 : 안녕하세요 저는 바나나를 좋아하는 남헌입니다 바나나 너무 좋아 #셀스타그램 #셀카 #필카 #바나나
 
-데이터셋1-1 : 게시글 본문의 명사들
+insta_noun : 게시글 본문의 명사들
 
     [[안녕, 사과, 최지혁, 사과, 최고],
 
      [안녕, 바나나, 남헌, 바나나]]
 
 
-데이터셋1-2 : 각 단어에 대해서 해당 단어가 등장한 게시글의 수 저장
+insta_counted : 각 단어에 대해서 해당 단어가 등장한 게시글의 수 저장
 
     안녕 2
 
@@ -101,13 +101,13 @@ with open('data4.txt') as f:
 
 ## Data_Preprocess3ing.py
 
-test2.py의 결과물인 DATT.txt를 바탕으로 위에서 설명한 데이터셋1-1 과 데이터셋 1-2를 만듭니다.
+test2.py의 결과물인 DATT.txt를 바탕으로 위에서 설명한 insta_noun과 insta_counted를 만듭니다.
 
 한국에 명사를 추출하기 위해 konlpy를 사용하고 의미있는 명사를 추출하기 위해 불용어 리스트인 stopwords.txt를 사용하였습니다.
  
-데이터셋1-1은 게시글을 하나씩 받아오면서 우선 konlpy로 명사만 추출 한 후 불용어를 제거하여 배열 형태로 저장됩니다.
+insta_noun은 게시글을 하나씩 받아오면서 우선 konlpy로 명사만 추출 한 후 불용어를 제거하여 배열 형태로 저장됩니다.
 
-데이터셋1-2는 counter를 이용하여 각 단어가 등장한 게시물의 개수를 저장하였습니다.
+insta_counted는 counter를 이용하여 각 단어가 등장한 게시물의 개수를 저장하였습니다.
 ```
 import pickle
 from konlpy.tag import Okt
@@ -134,11 +134,11 @@ with open('DATT.txt') as f:
             totalPostList.append(resultList)
             totalCountList += (list(set(resultList)))
 
-    with open('Data_1-1.bin','wb') as f2:
+    with open('insta_noun.bin','wb') as f2:
         pickle.dump(totalPostList, f2)
 
     countList  = (Counter(totalCountList))
-    with open('Data_1-2.bin', 'wb') as f4:
+    with open('insta_counted.bin', 'wb') as f4:
         pickle.dump(countList, f4)
 ```
 ## bintest.py
@@ -149,14 +149,14 @@ with open('DATT.txt') as f:
 ```
 import pickle
 
-print ('Data_1-1:')
-with open('Data_1-1.bin', 'rb') as f:
+print ('insta_noun:')
+with open('insta_noun.bin', 'rb') as f:
     data = pickle.load(f)
 print (data[:20])   
 print ()
 
-print ('Data_1-2:')
-with open('Data_1-2.bin', 'rb') as f:
+print ('insta_counted:')
+with open('insta_counted.bin', 'rb') as f:
     data = pickle.load(f)
     for i in data.most_common(10):
         print(i)
@@ -165,12 +165,12 @@ print ()
 ```
 *결과*
 
-Data_1-1:
+insta_noun:
 
 
 [['현상', '오늘', '사진', '먹방', '위해', '경주로', '출발', '비소'], ['왼쪽', '빈티', '필름', '오른쪽', '필름'], ['계속', '필카', '성'], ['계속', '필카', '성'], ['텐진', '냄새'], ['요코하마'], ['주차', '차', '피해', '느낌', '사진'], ['앞', '부타케'], ['올핸', '피어'], ['장롱', '캡슐', '남', '얘기', '데', '상태', '나중', '인스타'], ['산책'], ['종로', '소방'], ['재'], ['공간', '느낌'], ['교회', '귀신'], ['필름', '매력', '일회용', '맛'], ['자연'], ['마음', '물', '그릇', '모양'], ['필름', '왕창', '노무', '미세먼지'], ['출근', '급똥', '하 차', '지각', '속편', '출근길']]
 
-Data_1-2:
+insta_counted:
 
 
 ('사진', 6314)
